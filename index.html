@@ -1,52 +1,911 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - Amal Osman</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amal Osman — Video Editor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0a0a0a; color: #ffffff; font-family: Arial, sans-serif; }
-    header { text-align: center; padding: 80px 20px; }
-    header h1 { font-size: 48px; color: #e0c97f; }
-    header p { font-size: 20px; color: #aaaaaa; margin-top: 10px; }
-    section { padding: 60px 40px; }
-    section h2 { font-size: 32px; color: #e0c97f; margin-bottom: 30px; }
-    .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-    .video-card { background: #1a1a1a; border-radius: 10px; padding: 20px; }
-    .video-card h3 { color: #ffffff; margin-bottom: 10px; }
-    footer { text-align: center; padding: 40px; color: #555555; }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0A0A0A;
+      --surface: #141414;
+      --surface2: #1C1C1C;
+      --white: #F5F5F5;
+      --muted: #6B6B6B;
+      --red: #E63329;
+      --red-dim: rgba(230, 51, 41, 0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 48px;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 18px; letter-spacing: -0.5px;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); font-size: 13px; text-decoration: none;
+      font-family: 'Inter', sans-serif; letter-spacing: 0.5px;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 48px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(230,51,41,0.07) 0%, transparent 70%),
+        linear-gradient(160deg, #0A0A0A 0%, #141414 100%);
+    }
+    .hero-film-strip {
+      position: absolute; top: 0; right: 0; bottom: 0; width: 52%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+      opacity: 0.18; pointer-events: none;
+    }
+    .film-cell {
+      background: var(--surface2);
+      animation: flicker 6s infinite;
+    }
+    .film-cell:nth-child(odd) { animation-delay: 0.5s; }
+    .film-cell:nth-child(3n) { animation-delay: 1.2s; }
+    @keyframes flicker {
+      0%, 95%, 100% { opacity: 1; }
+      97% { opacity: 0.4; }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .hero-eyebrow {
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 24px; font-family: 'Inter', sans-serif;
+    }
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 700; line-height: 0.95;
+      letter-spacing: -3px; margin-bottom: 28px;
+    }
+    .hero-title em { font-style: italic; font-weight: 300; color: var(--muted); }
+    .hero-desc {
+      font-size: 16px; color: var(--muted); line-height: 1.7;
+      max-width: 420px; margin-bottom: 44px;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--red); color: var(--white);
+      padding: 14px 28px; font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600; font-size: 14px; text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .hero-cta:hover { background: #c9281f; transform: translateY(-2px); }
+    .hero-cta svg { width: 16px; height: 16px; }
+
+    .hero-stats {
+      position: absolute; right: 48px; bottom: 80px; z-index: 1;
+      display: flex; flex-direction: column; gap: 28px; text-align: right;
+    }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px; font-weight: 700; line-height: 1;
+      color: var(--white);
+    }
+    .stat-num span { color: var(--red); }
+    .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 100px 48px; }
+    .section-eyebrow {
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700; letter-spacing: -1.5px;
+      line-height: 1.1; margin-bottom: 56px;
+    }
+
+    /* ── WORK GRID ── */
+    #work { background: var(--black); }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 3px;
+    }
+    .work-card {
+      position: relative; overflow: hidden;
+      background: var(--surface); cursor: pointer;
+      aspect-ratio: 16/9;
+    }
+    .work-card:nth-child(1) { grid-column: span 8; }
+    .work-card:nth-child(2) { grid-column: span 4; }
+    .work-card:nth-child(3) { grid-column: span 4; }
+    .work-card:nth-child(4) { grid-column: span 5; }
+    .work-card:nth-child(5) { grid-column: span 3; }
+
+    .card-thumb {
+      width: 100%; height: 100%;
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .card-thumb-inner {
+      width: 100%; height: 100%;
+      background-size: cover; background-position: center;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    /* placeholder gradients per card */
+    .work-card:nth-child(1) .card-thumb-inner { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%); }
+    .work-card:nth-child(2) .card-thumb-inner { background: linear-gradient(135deg, #1a0a0a 0%, #3d0000 100%); }
+    .work-card:nth-child(3) .card-thumb-inner { background: linear-gradient(135deg, #0a1a0a 0%, #003d1a 100%); }
+    .work-card:nth-child(4) .card-thumb-inner { background: linear-gradient(135deg, #1a1200 0%, #3d2e00 100%); }
+    .work-card:nth-child(5) .card-thumb-inner { background: linear-gradient(135deg, #1a001a 0%, #2e003d 100%); }
+
+    .work-card:hover .card-thumb-inner { transform: scale(1.05); }
+
+    .card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, transparent 55%);
+      opacity: 0; transition: opacity 0.35s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .work-card:hover .card-overlay { opacity: 1; }
+
+    /* Shutter play button — signature element */
+    .play-btn {
+      width: 60px; height: 60px;
+      border: 2px solid var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transform: scale(0.7) rotate(-30deg);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: absolute; top: 50%; left: 50%;
+      margin: -30px 0 0 -30px;
+    }
+    .play-btn svg { width: 22px; height: 22px; fill: var(--white); margin-left: 4px; }
+    .work-card:hover .play-btn {
+      transform: scale(1) rotate(0deg);
+    }
+
+    .card-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 20px 22px;
+      transform: translateY(8px);
+      transition: transform 0.35s;
+    }
+    .work-card:hover .card-info { transform: translateY(0); }
+    .card-cat {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 6px;
+    }
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px; font-weight: 600; letter-spacing: -0.5px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .about-visual {
+      position: relative; aspect-ratio: 4/5;
+      background: var(--surface2);
+      overflow: hidden;
+    }
+    .about-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #1a0a0a 0%, #0a0a1a 100%);
+    }
+    .about-visual::after {
+      content: 'A';
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 140px; font-weight: 700;
+      color: rgba(230,51,41,0.12);
+      line-height: 1;
+    }
+    .about-frame {
+      position: absolute; top: 16px; left: 16px; right: 16px; bottom: 16px;
+      border: 1px solid rgba(230,51,41,0.3);
+      z-index: 1; pointer-events: none;
+    }
+    .about-text p {
+      font-size: 16px; color: var(--muted); line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .about-text p strong { color: var(--white); font-weight: 500; }
+    .skills-list {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px;
+    }
+    .skill-tag {
+      padding: 7px 16px;
+      border: 1px solid var(--surface2);
+      font-size: 12px; color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif; letter-spacing: 0.5px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--red); color: var(--white); }
+
+    /* ── SERVICES ── */
+    #services { background: var(--black); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .service-card {
+      background: var(--surface); padding: 44px 36px;
+      border-top: 2px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+      cursor: default;
+    }
+    .service-card:hover { border-color: var(--red); background: var(--surface2); }
+    .service-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px; color: var(--red); letter-spacing: 2px;
+      margin-bottom: 28px;
+    }
+    .service-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px; font-weight: 600; letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+    .service-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--surface);
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 120px 48px;
+    }
+    #contact .section-title { margin-bottom: 16px; }
+    #contact .section-title em { color: var(--red); font-style: normal; }
+    .contact-sub {
+      font-size: 16px; color: var(--muted); max-width: 400px;
+      line-height: 1.7; margin-bottom: 48px;
+    }
+    .contact-email {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(20px, 3vw, 32px); font-weight: 600;
+      color: var(--white); text-decoration: none;
+      border-bottom: 2px solid var(--red); padding-bottom: 4px;
+      transition: color 0.2s;
+    }
+    .contact-email:hover { color: var(--red); }
+    .contact-socials { display: flex; gap: 28px; margin-top: 52px; }
+    .social-link {
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .social-link:hover { color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 28px 48px;
+      background: var(--black);
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--surface2);
+    }
+    footer p { font-size: 12px; color: var(--muted); }
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; font-weight: 700; color: var(--muted);
+    }
+    .footer-logo span { color: var(--red); }
+
+    /* ── ORIGINAL PROJECTS ── */
+    #originals { background: var(--surface); }
+    .originals-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px;
+    }
+    .original-card {
+      position: relative; background: var(--black);
+      padding: 48px 44px; overflow: hidden;
+      border-left: 3px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+      cursor: default;
+    }
+    .original-card:hover { border-color: var(--red); background: #0f0f0f; }
+    .original-card::before {
+      content: '';
+      position: absolute; top: -40px; right: -40px;
+      width: 180px; height: 180px; border-radius: 50%;
+      background: var(--red-dim);
+      transition: transform 0.5s;
+    }
+    .original-card:hover::before { transform: scale(1.4); }
+    .original-type {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--red); margin-bottom: 20px;
+      font-family: 'Inter', sans-serif;
+    }
+    .original-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 3vw, 36px); font-weight: 700;
+      letter-spacing: -1px; line-height: 1.1; margin-bottom: 16px;
+    }
+    .original-title-ar {
+      font-size: 14px; color: var(--muted); margin-bottom: 20px;
+      font-family: 'Inter', sans-serif;
+    }
+    .original-desc {
+      font-size: 14px; color: var(--muted); line-height: 1.8;
+      margin-bottom: 32px; max-width: 420px;
+    }
+    .original-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .original-tag {
+      padding: 5px 12px; font-size: 11px;
+      border: 1px solid var(--surface2); color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif; letter-spacing: 0.5px;
+    }
+    .original-status {
+      display: inline-flex; align-items: center; gap-8px;
+      margin-top: 28px; font-size: 11px; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--red);
+      font-family: 'Inter', sans-serif;
+    }
+    .original-status::before {
+      content: '';
+      display: inline-block; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--red);
+      margin-right: 8px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .original-card.placeholder {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center; min-height: 320px;
+      border: 2px dashed var(--surface2);
+      border-left: 2px dashed var(--surface2);
+    }
+    .original-card.placeholder:hover { border-color: var(--red); background: var(--black); }
+    .placeholder-icon {
+      font-size: 40px; margin-bottom: 16px; opacity: 0.3;
+    }
+    .placeholder-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .originals-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── UPLOAD ── */
+    .upload-btn {
+      position: absolute; top: 12px; right: 12px; z-index: 10;
+      width: 36px; height: 36px;
+      background: rgba(10,10,10,0.85);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.2s, border-color 0.2s;
+      backdrop-filter: blur(6px);
+    }
+    .upload-btn:hover { background: var(--red); border-color: var(--red); }
+    .upload-btn svg { width: 16px; height: 16px; stroke: var(--white); fill: none; }
+    .upload-btn input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; border-radius: 50%;
+    }
+
+    /* modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); width: 90%; max-width: 560px;
+      padding: 40px; position: relative;
+      animation: modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.92) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      background: none; border: none; color: var(--muted);
+      font-size: 22px; cursor: pointer; transition: color 0.2s;
+      line-height: 1;
+    }
+    .modal-close:hover { color: var(--white); }
+    .modal h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px; font-weight: 600; margin-bottom: 8px;
+    }
+    .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+    .modal-field { margin-bottom: 18px; }
+    .modal-field label {
+      display: block; font-size: 11px; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+    }
+    .modal-field input, .modal-field select {
+      width: 100%; background: var(--black);
+      border: 1px solid var(--surface2); color: var(--white);
+      padding: 12px 14px; font-size: 14px; font-family: 'Inter', sans-serif;
+      outline: none; transition: border-color 0.2s;
+    }
+    .modal-field input:focus, .modal-field select:focus { border-color: var(--red); }
+    .modal-field select option { background: var(--black); }
+    .modal-drop {
+      border: 2px dashed var(--surface2); padding: 32px;
+      text-align: center; cursor: pointer; transition: border-color 0.2s;
+      position: relative;
+    }
+    .modal-drop:hover, .modal-drop.dragover { border-color: var(--red); }
+    .modal-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .modal-drop-icon { font-size: 28px; margin-bottom: 10px; opacity: 0.4; }
+    .modal-drop p { font-size: 13px; color: var(--muted); }
+    .modal-drop p span { color: var(--red); }
+    .modal-preview {
+      display: none; margin-top: 16px;
+      background: var(--black); padding: 12px;
+      font-size: 12px; color: var(--muted);
+      align-items: center; gap: 10px;
+    }
+    .modal-preview.show { display: flex; }
+    .modal-preview-thumb {
+      width: 60px; height: 40px; object-fit: cover; background: var(--surface2);
+    }
+    .modal-save {
+      width: 100%; background: var(--red); color: var(--white);
+      border: none; padding: 14px; font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: background 0.2s; margin-top: 8px;
+    }
+    .modal-save:hover { background: #c9281f; }
+    .modal-url-row {
+      display: flex; gap: 8px; align-items: center; margin-bottom: 18px;
+    }
+    .modal-url-row span {
+      font-size: 11px; color: var(--muted); white-space: nowrap;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .divider-or {
+      text-align: center; position: relative; margin: 20px 0;
+      color: var(--muted); font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .divider-or::before, .divider-or::after {
+      content: ''; position: absolute; top: 50%;
+      width: 42%; height: 1px; background: var(--surface2);
+    }
+    .divider-or::before { left: 0; }
+    .divider-or::after { right: 0; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 0 24px 60px; }
+      .hero-stats { display: none; }
+      section { padding: 70px 24px; }
+      .work-card:nth-child(1),
+      .work-card:nth-child(2),
+      .work-card:nth-child(3),
+      .work-card:nth-child(4),
+      .work-card:nth-child(5) { grid-column: span 12; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .film-cell { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Amal Osman</h1>
-    <p>Video Editor | Montage Specialist</p>
-  </header>
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Amal<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-  <section>
-    <h2>أعمالي</h2>
-    <div class="videos">
-      <div class="video-card">
-        <h3>Project 1</h3>
-        <iframe width="100%" height="200" src="رابط يوتيوب هنا" frameborder="0" allowfullscreen></iframe>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-film-strip" aria-hidden="true">
+      <div class="film-cell"></div><div class="film-cell"></div>
+      <div class="film-cell"></div><div class="film-cell"></div>
+      <div class="film-cell"></div><div class="film-cell"></div>
+      <div class="film-cell"></div><div class="film-cell"></div>
+      <div class="film-cell"></div><div class="film-cell"></div>
+      <div class="film-cell"></div><div class="film-cell"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Video Editor & Montage Specialist</p>
+      <h1 class="hero-title">
+        Amal<br>
+        <em>Osman</em>
+      </h1>
+      <p class="hero-desc">
+        Crafting stories through the art of montage — from commercial cuts to narrative suspense, every frame has a purpose.
+      </p>
+      <a href="#work" class="hero-cta">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="8" cy="8" r="7.5" stroke="white" stroke-opacity="0.5"/>
+          <polygon points="6.5,5 11.5,8 6.5,11" fill="white"/>
+        </svg>
+        View My Work
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label">Projects Delivered</div>
       </div>
-      <div class="video-card">
-        <h3>Project 2</h3>
-        <iframe width="100%" height="200" src="رابط يوتيوب هنا" frameborder="0" allowfullscreen></iframe>
+      <div>
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
       </div>
     </div>
   </section>
 
-  <section>
-    <h2>Contact Me</h2>
-    <p>📧 amalosman417@gmail.com</p>
+  <!-- WORK -->
+  <section id="work">
+    <p class="section-eyebrow reveal">Selected Work</p>
+    <h2 class="section-title reveal">Recent Projects</h2>
+    <div class="work-grid">
+
+      <div class="work-card reveal" data-index="0">
+        <div class="card-thumb"><div class="card-thumb-inner"></div></div>
+        <div class="card-overlay">
+          <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="card-info">
+            <p class="card-cat">Short Film</p>
+            <p class="card-title">آخر إشارة — Episode 01</p>
+          </div>
+        </div>
+        <button class="upload-btn" onclick="openModal(0)" title="Upload media">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="work-card reveal" data-index="1">
+        <div class="card-thumb"><div class="card-thumb-inner"></div></div>
+        <div class="card-overlay">
+          <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="card-info">
+            <p class="card-cat">Commercial</p>
+            <p class="card-title">Brand Promo Cut</p>
+          </div>
+        </div>
+        <button class="upload-btn" onclick="openModal(1)" title="Upload media">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="work-card reveal" data-index="2">
+        <div class="card-thumb"><div class="card-thumb-inner"></div></div>
+        <div class="card-overlay">
+          <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="card-info">
+            <p class="card-cat">Event Recap</p>
+            <p class="card-title">Corporate Event Highlight</p>
+          </div>
+        </div>
+        <button class="upload-btn" onclick="openModal(2)" title="Upload media">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="work-card reveal" data-index="3">
+        <div class="card-thumb"><div class="card-thumb-inner"></div></div>
+        <div class="card-overlay">
+          <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="card-info">
+            <p class="card-cat">Social Media</p>
+            <p class="card-title">Reels & Short-Form</p>
+          </div>
+        </div>
+        <button class="upload-btn" onclick="openModal(3)" title="Upload media">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="work-card reveal" data-index="4">
+        <div class="card-thumb"><div class="card-thumb-inner"></div></div>
+        <div class="card-overlay">
+          <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="card-info">
+            <p class="card-cat">Documentary</p>
+            <p class="card-title">Mini-Doc Edit</p>
+          </div>
+        </div>
+        <button class="upload-btn" onclick="openModal(4)" title="Upload media">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
+            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
   </section>
 
+  <!-- UPLOAD MODAL -->
+  <div class="modal-backdrop" id="uploadModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h3>Upload Project Media</h3>
+      <p class="modal-sub" id="modalCardName">Add a thumbnail image or paste a video link</p>
+
+      <div class="modal-field">
+        <label>Project Title</label>
+        <input type="text" id="modalTitle" placeholder="e.g. آخر إشارة — Episode 01"/>
+      </div>
+      <div class="modal-field">
+        <label>Category</label>
+        <select id="modalCat">
+          <option>Short Film</option>
+          <option>Commercial</option>
+          <option>Event Recap</option>
+          <option>Social Media</option>
+          <option>Documentary</option>
+          <option>Original Project</option>
+        </select>
+      </div>
+
+      <div class="modal-drop" id="modalDrop">
+        <input type="file" accept="image/*" id="modalFileInput" onchange="handleFileSelect(event)"/>
+        <div class="modal-drop-icon">🖼️</div>
+        <p>Drag & drop thumbnail here<br><span>or click to browse</span></p>
+      </div>
+      <div class="modal-preview" id="modalPreview">
+        <img class="modal-preview-thumb" id="modalPreviewImg" src="" alt="preview"/>
+        <span id="modalFileName">filename.jpg</span>
+      </div>
+
+      <div class="divider-or">or paste video link</div>
+
+      <div class="modal-field">
+        <label>YouTube / Vimeo URL</label>
+        <input type="url" id="modalUrl" placeholder="https://youtube.com/watch?v=..."/>
+      </div>
+
+      <button class="modal-save" onclick="saveCard()">Save to Portfolio</button>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-frame"></div>
+      </div>
+      <div class="about-text">
+        <p class="section-eyebrow reveal">About</p>
+        <h2 class="section-title reveal">The Editor<br>Behind the Cut</h2>
+        <p class="reveal">
+          <strong>Amal Osman</strong> is a Cairo-based video editor and montage specialist with a deep passion for suspense-driven storytelling and visual rhythm.
+        </p>
+        <p class="reveal">
+          From crafting <strong>commercial cuts</strong> to developing original <strong>Arabic-language narrative series</strong>, Amal brings cinematic instinct and technical precision to every project.
+        </p>
+        <p class="reveal">Trained in scriptwriting and proficient in industry-leading tools, with an eye for the frame that makes the viewer hold their breath.</p>
+        <div class="skills-list reveal">
+          <span class="skill-tag">Adobe Premiere Pro</span>
+          <span class="skill-tag">DaVinci Resolve</span>
+          <span class="skill-tag">Color Grading</span>
+          <span class="skill-tag">Audio Mixing</span>
+          <span class="skill-tag">Scriptwriting</span>
+          <span class="skill-tag">Suspense Editing</span>
+          <span class="skill-tag">CapCut Pro</span>
+          <span class="skill-tag">AI Video Tools</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="section-eyebrow reveal">What I Do</p>
+    <h2 class="section-title reveal">Services</h2>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <p class="service-num">01</p>
+        <h3 class="service-name">Montage & Editing</h3>
+        <p class="service-desc">Full post-production editing — narrative, commercial, documentary, or social media. Tight cuts, strong rhythm, purposeful pacing.</p>
+      </div>
+      <div class="service-card reveal">
+        <p class="service-num">02</p>
+        <h3 class="service-name">Color Grading</h3>
+        <p class="service-desc">From Lumetri corrections to cinematic LUT application — setting the visual mood that makes your story unforgettable.</p>
+      </div>
+      <div class="service-card reveal">
+        <p class="service-num">03</p>
+        <h3 class="service-name">Short-Form Content</h3>
+        <p class="service-desc">Reels, TikToks, YouTube Shorts — fast, attention-grabbing edits optimized for every platform and algorithm.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-eyebrow reveal">Get In Touch</p>
+    <h2 class="section-title reveal">Let's Make <em>Something.</em></h2>
+    <p class="contact-sub reveal">Have a project in mind? I'd love to hear about it. Let's talk.</p>
+    <a href="mailto:hello@amalosman.com" class="contact-email reveal">hello@amalosman.com</a>
+    <div class="contact-socials reveal">
+      <a href="#" class="social-link">Instagram</a>
+      <a href="#" class="social-link">Behance</a>
+      <a href="#" class="social-link">LinkedIn</a>
+      <a href="#" class="social-link">YouTube</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
   <footer>
-    <p>جميع الحقوق محفوظة © أمل 2026</p>
+    <p>© 2026 Amal Osman. All rights reserved.</p>
+    <div class="footer-logo">Amal<span>.</span></div>
   </footer>
 
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth scroll for nav
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    // ── UPLOAD MODAL ──
+    let currentCardIndex = null;
+    let selectedFile = null;
+
+    function openModal(index) {
+      currentCardIndex = index;
+      selectedFile = null;
+      document.getElementById('modalPreview').classList.remove('show');
+      document.getElementById('modalUrl').value = '';
+      document.getElementById('modalFileInput').value = '';
+
+      // Pre-fill title & category from card
+      const card = document.querySelectorAll('.work-card')[index];
+      const title = card.querySelector('.card-title')?.textContent || '';
+      const cat = card.querySelector('.card-cat')?.textContent || '';
+      document.getElementById('modalTitle').value = title;
+      const sel = document.getElementById('modalCat');
+      for (let opt of sel.options) { if (opt.value === cat) { sel.value = cat; break; } }
+
+      document.getElementById('uploadModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('uploadModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('uploadModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      selectedFile = file;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('modalPreviewImg').src = ev.target.result;
+        document.getElementById('modalFileName').textContent = file.name;
+        document.getElementById('modalPreview').classList.add('show');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Drag & drop
+    const drop = document.getElementById('modalDrop');
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('dragover'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
+    drop.addEventListener('drop', e => {
+      e.preventDefault(); drop.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('image/')) {
+        document.getElementById('modalFileInput').files = e.dataTransfer.files;
+        handleFileSelect({ target: { files: [file] } });
+      }
+    });
+
+    function saveCard() {
+      const card = document.querySelectorAll('.work-card')[currentCardIndex];
+      const title = document.getElementById('modalTitle').value.trim();
+      const cat = document.getElementById('modalCat').value;
+      const url = document.getElementById('modalUrl').value.trim();
+
+      // Update title & category
+      if (title) card.querySelector('.card-title').textContent = title;
+      if (cat) card.querySelector('.card-cat').textContent = cat;
+
+      // Update thumbnail from file
+      if (selectedFile) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          card.querySelector('.card-thumb-inner').style.backgroundImage = `url(${ev.target.result})`;
+          card.querySelector('.card-thumb-inner').style.backgroundSize = 'cover';
+        };
+        reader.readAsDataURL(selectedFile);
+      }
+
+      // Update play button link from YouTube/Vimeo
+      if (url) {
+        card.querySelector('.card-overlay').style.cursor = 'pointer';
+        card.querySelector('.card-overlay').onclick = () => window.open(url, '_blank');
+      }
+
+      closeModal();
+
+      // Flash confirmation
+      card.style.outline = '2px solid #E63329';
+      setTimeout(() => card.style.outline = '', 1200);
+    }
+  </script>
 </body>
 </html>
